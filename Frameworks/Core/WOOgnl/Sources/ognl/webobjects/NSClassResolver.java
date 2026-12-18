@@ -13,6 +13,7 @@ import java.util.Map;
 import ognl.ClassResolver;
 
 import com.webobjects.foundation._NSUtilities;
+import ognl.OgnlContext;
 
 public class NSClassResolver implements ClassResolver {
 
@@ -23,7 +24,7 @@ public class NSClassResolver implements ClassResolver {
         return _sharedInstance;
     }
     
-    public Class classForName(String className, Map context) throws ClassNotFoundException {
+    public Class classForName(String className, OgnlContext context) throws ClassNotFoundException {
         Class c1 = _NSUtilities.classWithName(className);
         if (c1 == null)
             throw new ClassNotFoundException(className);

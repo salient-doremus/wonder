@@ -19,11 +19,7 @@ import com.webobjects.foundation.NSMutableDictionary;
 
 public class NSDictionaryPropertyAccessor implements PropertyAccessor {
 
-    public Object getProperty(Map map, Object target, Object name) throws OgnlException {
-        return getProperty(target, name);
-    }    
-    
-    public Object getProperty(Object target, Object name) throws OgnlException {
+    public Object getProperty(OgnlContext context, Object target, Object name) throws OgnlException {
         Object property = null;
         try {
             NSDictionary dictionary = (NSDictionary)target;
@@ -34,16 +30,12 @@ public class NSDictionaryPropertyAccessor implements PropertyAccessor {
         return property;
     }
 
-    public void setProperty(Object target, Object name, Object value) throws OgnlException {
+    public void setProperty(OgnlContext context, Object target, Object name, Object value) throws OgnlException {
         try {
             ((NSMutableDictionary)target).setObjectForKey(value, name);
         } catch (Exception ex) {
             throw new OgnlException(name.toString(), ex);
         }
-    }
-
-    public void setProperty(Map map, Object target, Object name, Object value) throws OgnlException {
-        setProperty(target, name, value);
     }
 
     public String getSourceAccessor(OgnlContext context, Object target, Object name) {
