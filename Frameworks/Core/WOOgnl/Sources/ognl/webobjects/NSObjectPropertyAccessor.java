@@ -18,16 +18,12 @@ import com.webobjects.foundation.NSKeyValueCoding;
 import com.webobjects.foundation.NSValidation;
 
 public class NSObjectPropertyAccessor implements PropertyAccessor {
-
-    public Object getProperty(Map map, Object target, Object name) throws OgnlException {
-        return getProperty(target, name);
-    }
     
-    public Object getProperty(Object target, Object name) throws OgnlException {
+    public Object getProperty(OgnlContext context, Object target, Object name) throws OgnlException {
         return NSKeyValueCoding.Utility.valueForKey(target, (String)name);
     }
 
-    public void setProperty(Object target, Object name, Object value ) throws OgnlException {
+    public void setProperty(OgnlContext context, Object target, Object name, Object value ) throws OgnlException {
         try {
             if (target instanceof NSValidation)
                 ((NSValidation)target).validateTakeValueForKeyPath(value, (String)name);
@@ -36,10 +32,6 @@ public class NSObjectPropertyAccessor implements PropertyAccessor {
         } catch (Exception e) {
             throw new OgnlException(name.toString(), e);
         }
-    }
-
-    public void setProperty(Map map, Object target, Object name, Object value) throws OgnlException {
-        setProperty(target, name, value);
     }
 
 	public String getSourceAccessor(OgnlContext context, Object target, Object name) {

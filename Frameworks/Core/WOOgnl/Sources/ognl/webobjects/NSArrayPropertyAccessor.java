@@ -10,6 +10,7 @@ package ognl.webobjects;
 
 import ognl.DynamicSubscript;
 import ognl.NoSuchPropertyException;
+import ognl.OgnlContext;
 import ognl.OgnlException;
 
 import com.webobjects.foundation.NSArray;
@@ -19,9 +20,9 @@ import com.webobjects.foundation.NSPropertyListSerialization;
 public class NSArrayPropertyAccessor extends NSObjectPropertyAccessor {
 
     @Override
-    public Object getProperty( Object target, Object name ) throws OgnlException {
+    public Object getProperty(OgnlContext context, Object target, Object name ) throws OgnlException {
         if ( name instanceof String )
-            return super.getProperty(target, name);
+            return super.getProperty(context, target, name);
         NSArray array = (NSArray)target;
         if ( name instanceof Number ) {
             return array.objectAtIndex(((Number)name).intValue());
@@ -39,9 +40,9 @@ public class NSArrayPropertyAccessor extends NSObjectPropertyAccessor {
     }
 
     @Override
-    public void setProperty(Object target, Object name, Object value) throws OgnlException {
+    public void setProperty(OgnlContext context, Object target, Object name, Object value) throws OgnlException {
         if (name instanceof String ) {
-            super.setProperty(target, name, value);
+            super.setProperty(context, target, name, value);
             return;
         }
         NSMutableArray array = (NSMutableArray)target;
