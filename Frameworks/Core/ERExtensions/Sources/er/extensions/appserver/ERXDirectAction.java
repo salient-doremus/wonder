@@ -26,10 +26,7 @@ import com.webobjects.woextensions.WOEventSetupPage;
 import com.webobjects.woextensions.WOStatsPage;
 
 import er.extensions.ERXExtensions;
-import er.extensions.components.ERXLocalizationEditor;
-import er.extensions.components.ERXRemoteShell;
 import er.extensions.components.ERXStringHolder;
-import er.extensions.eof.ERXDatabaseConsole;
 import er.extensions.eof.ERXEC;
 import er.extensions.eof.ERXObjectStoreCoordinator;
 import er.extensions.formatters.ERXUnitAwareDecimalFormat;
@@ -38,8 +35,6 @@ import er.extensions.foundation.ERXProperties;
 import er.extensions.foundation.ERXStringUtilities;
 import er.extensions.foundation.ERXValueUtilities;
 import er.extensions.localization.ERXLocalizer;
-import er.extensions.logging.ERXLog4JConfiguration;
-import er.extensions.logging.ERXLogger;
 import er.extensions.statistics.ERXStatisticsPage;
 import er.extensions.statistics.ERXStats;
 import er.testrunner.ERXWOTestInterface;
@@ -247,58 +242,6 @@ public class ERXDirectAction extends WODirectAction {
         return forbiddenResponse();
     }
     
-    /**
-     * Action used for changing logging settings at runtime. This method is only active
-     * when WOCachingEnabled is disabled (we take this to mean that the application is
-     *                                    not in production).
-     * <h3>Synopsis:</h3>
-     * pw=<i>aPassword</i>
-     * <h3>Form Values:</h3>
-     * <b>pw</b> password to be checked against the system property <code>er.extensions.ERXLog4JPassword</code>.
-     * 
-     * @return {@link ERXLog4JConfiguration} for modifying current logging settings.
-     */
-    public WOActionResults log4jAction() {
-        if (canPerformActionWithPasswordKey("er.extensions.ERXLog4JPassword")) {
-        	session().setObjectForKey(Boolean.TRUE, "ERXLog4JConfiguration.enabled");
-            return pageWithName(ERXLog4JConfiguration.class);
-        }
-        return forbiddenResponse();
-    }
-
-    /**
-     * Action used for sending shell commands to the server and receive the result
-     * <h3>Synopsis:</h3>
-     * pw=<i>aPassword</i>
-     * <h3>Form Values:</h3>
-     * <b>pw</b> password to be checked against the system property <code>er.extensions.ERXRemoteShellPassword</code>.
-     * 
-     * @return {@link ERXLog4JConfiguration} for modifying current logging settings.
-     */
-    public WOActionResults remoteShellAction() {
-        if (canPerformActionWithPasswordKey("er.extensions.ERXRemoteShellPassword")) {
-        	session().setObjectForKey(Boolean.TRUE, "ERXRemoteShell.enabled");
-            return pageWithName(ERXRemoteShell.class);
-        }
-        return forbiddenResponse();
-    }
-
-    /**
-     * Action used for accessing the database console
-     * <h3>Synopsis:</h3>
-     * pw=<i>aPassword</i>
-     * <h3>Form Values:</h3>
-     * <b>pw</b> password to be checked against the system property <code>er.extensions.ERXRemoteShellPassword</code>.
-     * 
-     * @return {@link ERXLog4JConfiguration} for modifying current logging settings.
-     */
-    public WOActionResults databaseConsoleAction() {
-        if (canPerformActionWithPasswordKey("er.extensions.ERXDatabaseConsolePassword")) {
-        	session().setObjectForKey(Boolean.TRUE, "ERXDatabaseConsole.enabled");
-        	return pageWithName(ERXDatabaseConsole.class);
-        }
-        return forbiddenResponse();
-    }
 
     /**
      * Action used for forcing garbage collection. If WOCachingEnabled is true (we take this to mean 
@@ -453,18 +396,7 @@ public class ERXDirectAction extends WODirectAction {
 		return forbiddenResponse();
     }
     
-    /**
-     * Opens the localizer edit page if the app is in development mode.
-     * 
-     * @return localizer editor
-     */
-    public WOActionResults editLocalizedFilesAction() {
-    	if (ERXApplication.isDevelopmentModeSafe()) {
-    		return pageWithName(ERXLocalizationEditor.class);
-    	}
-		return null;
-    }
-    
+
     /**
      * Will dump all created keys of the current localizer via log4j and
      * returns an empty response.

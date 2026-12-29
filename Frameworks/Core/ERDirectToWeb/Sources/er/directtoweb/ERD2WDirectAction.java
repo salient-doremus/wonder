@@ -421,11 +421,11 @@ public abstract class ERD2WDirectAction extends ERXDirectAction {
     
     /**
      * Checks if a page configuration is allowed to render.
-     * Override for a more intelligent access scheme as the default just returns true.
+     * Override for a more intelligent access scheme as the default just returns false.
      * @param pageConfiguration
      */
     protected boolean allowPageConfiguration(String pageConfiguration) {
-        return true;
+        return false;
     }
     
     /**

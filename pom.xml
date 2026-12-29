@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>wonder</groupId>
     <artifactId>wonder</artifactId>
@@ -44,11 +45,11 @@
                     <artifactId>maven-source-plugin</artifactId>
                     <version>3.3.1</version>
                 </plugin>
-		<plugin>
-		  <groupId>org.apache.maven.plugins</groupId>
-		  <artifactId>maven-javadoc-plugin</artifactId>
-		  <version>3.11.2</version>
-		</plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>3.11.2</version>
+                </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-jar-plugin</artifactId>
@@ -109,11 +110,11 @@
                 <artifactId>maven-source-plugin</artifactId>
                 <executions>
                     <execution>
-                      <id>attach-sources</id>
-		      <phase>verify</phase>
-                      <goals>
-                         <goal>jar-no-fork</goal>
-                       </goals>
+                        <id>attach-sources</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
                     </execution>
                 </executions>
             </plugin>
@@ -137,12 +138,12 @@
                 </executions>
             </plugin>
             <plugin>
-              <groupId>org.apache.maven.plugins</groupId>
-              <artifactId>maven-javadoc-plugin</artifactId>
-              <configuration>
-                <failOnError>false</failOnError>
-                <additionalparam>-Xdoclint:none</additionalparam>
-              </configuration>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <failOnError>false</failOnError>
+                    <doclint>none</doclint>
+                </configuration>
             </plugin>
         </plugins>
     </build>
@@ -273,7 +274,7 @@
                 <groupId>wonder.ajax</groupId>
                 <artifactId>MooTools</artifactId>
                 <version>${project.version}</version>
-              </dependency>
+            </dependency>
             <dependency>
                 <groupId>wonder.ajax</groupId>
                 <artifactId>YUI</artifactId>
@@ -375,24 +376,24 @@
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-              <groupId>wonder.misc</groupId>
-              <artifactId>ERCaptcha</artifactId>
-              <version>${project.version}</version>
+                <groupId>wonder.misc</groupId>
+                <artifactId>ERCaptcha</artifactId>
+                <version>${project.version}</version>
             </dependency>
             <dependency>
-              <groupId>wonder.excel</groupId>
-              <artifactId>ExcelGenerator</artifactId>
-              <version>${project.version}</version>
+                <groupId>wonder.excel</groupId>
+                <artifactId>ExcelGenerator</artifactId>
+                <version>${project.version}</version>
             </dependency>
             <dependency>
-              <groupId>wonder.excel</groupId>
-              <artifactId>ERExcelLook</artifactId>
-              <version>${project.version}</version>
+                <groupId>wonder.excel</groupId>
+                <artifactId>ERExcelLook</artifactId>
+                <version>${project.version}</version>
             </dependency>
             <dependency>
-              <groupId>wonder.ajax</groupId>
-              <artifactId>GoogleChart</artifactId>
-              <version>${project.version}</version>
+                <groupId>wonder.ajax</groupId>
+                <artifactId>GoogleChart</artifactId>
+                <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>jakarta.servlet</groupId>
@@ -427,9 +428,9 @@
                 <version>2.0.6</version>
             </dependency>
             <dependency>
-              <groupId>ch.qos.reload4j</groupId>
-              <artifactId>reload4j</artifactId>
-              <version>1.2.22</version>
+                <groupId>ch.qos.reload4j</groupId>
+                <artifactId>reload4j</artifactId>
+                <version>1.2.22</version>
             </dependency>
             <dependency>
                 <groupId>junit</groupId>
@@ -444,7 +445,7 @@
             <dependency>
                 <groupId>com.ibm.icu</groupId>
                 <artifactId>icu4j</artifactId>
-                <version>63.1</version>
+                <version>77.1</version>
             </dependency>
             <dependency>
                 <groupId>org.slf4j</groupId>
@@ -469,17 +470,17 @@
             <dependency>
                 <groupId>org.apache.logging.log4j</groupId>
                 <artifactId>log4j-slf4j-impl</artifactId>
-                <version>2.17.2</version>
+                <version>2.25.6</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.logging.log4j</groupId>
                 <artifactId>log4j-api</artifactId>
-                <version>2.17.1</version>
+                <version>2.25.6</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.logging.log4j</groupId>
                 <artifactId>log4j-core</artifactId>
-                <version>2.17.1</version>
+                <version>2.25.6</version>
             </dependency>
             <dependency>
                 <groupId>ognl</groupId>
@@ -576,7 +577,7 @@
             <dependency>
                 <groupId>org.jgroups</groupId>
                 <artifactId>jgroups</artifactId>
-                <version>3.6.9.Final</version>
+                <version>3.6.10.Final</version>
             </dependency>
             <dependency>
                 <groupId>com.gammastream</groupId>
@@ -606,17 +607,17 @@
             <dependency>
                 <groupId>commons-beanutils</groupId>
                 <artifactId>commons-beanutils</artifactId>
-                <version>1.9.4</version>
+                <version>1.11.0</version>
             </dependency>
             <dependency>
                 <groupId>commons-codec</groupId>
                 <artifactId>commons-codec</artifactId>
-                <version>1.11</version>
+                <version>1.23.0</version>
             </dependency>
             <dependency>
                 <groupId>commons-io</groupId>
                 <artifactId>commons-io</artifactId>
-                <version>2.7</version>
+                <version>2.14.0</version>
             </dependency>
             <dependency>
                 <groupId>commons-httpclient</groupId>
@@ -680,9 +681,9 @@
                 <version>10.11.1.1</version>
             </dependency>
             <dependency>
-              <groupId>com.microsoft.sqlserver</groupId>
-              <artifactId>mssql-jdbc</artifactId>
-              <version>10.2.0.jre8</version>
+                <groupId>com.microsoft.sqlserver</groupId>
+                <artifactId>mssql-jdbc</artifactId>
+                <version>10.2.0.jre8</version>
             </dependency>
             <dependency>
                 <groupId>net.sf.ezmorph</groupId>
@@ -723,12 +724,12 @@
             <dependency>
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-lang3</artifactId>
-                <version>3.8.1</version>
+                <version>3.22.0</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-text</artifactId>
-                <version>1.6</version>
+                <version>1.10.0</version>
             </dependency>
             <dependency>
                 <groupId>org.javassist</groupId>
